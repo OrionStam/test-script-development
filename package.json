@@ -1,0 +1,33 @@
+{
+  "name": "automation-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+  "test": "cucumber-js",
+  "test:with-report": "npm run test && npm run report",
+  "test:ui": "cucumber-js features/ui --tags @ui",
+  "test:api": "cucumber-js features/api --tags @api",
+  "report": "ts-node src/reporting/generate-report.ts",
+  "test:ui:with-report": "npm run test:ui && npm run report",
+  "test:api:with-report": "npm run test:api && npm run report",
+  "set:api-key": "node -e \"const fs=require('fs'); const key=process.argv[1]; const file='.env'; let env=fs.readFileSync(file,'utf8'); env=env.replace(/^API_KEY=.*/m, 'API_KEY=' + key); fs.writeFileSync(file, env);\""
+
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.60.0",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.12.4",
+    "dotenv": "^17.4.2",
+    "fs-extra": "^11.3.5",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "playwright": "^1.60.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
