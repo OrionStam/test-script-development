@@ -17,7 +17,7 @@ Feature: Login - as a user I want to login with valid credentials and not be abl
     And Login page is displayed
     When I login with a user
       | username  | password    |
-      | wrongUser | Password123 |
+      | notValidUser | Password123 |
     When I click the login button
     Then I should see an invalid username error
 
@@ -28,5 +28,15 @@ Feature: Login - as a user I want to login with valid credentials and not be abl
     When I login with a user
       | username  | password    |
       | wrongUser | Password23 |
+    When I click the login button
+    Then I should see an invalid password error
+
+@FE001_03
+  Scenario: User cannot login with invalid username
+    Given I navigate to the login page
+    And Login page is displayed
+    When I login with a user
+      | username  | password    |
+      | student | Password23 |
     When I click the login button
     Then I should see an invalid password error

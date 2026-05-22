@@ -24,14 +24,18 @@ Before(async function (this: CustomWorld, scenario) {
   const tags = scenario.pickle.tags.map(tag => tag.name);
   const isUiScenario = tags.includes('@ui');
   const isApiScenario = tags.includes('@api');
+
   if (isUiScenario) {
     const browserType = getBrowserType();
+
     this.browser = await browserType.launch({
       headless: config.headless
     });
+
     this.context = await this.browser.newContext({
       baseURL: config.baseUrl
     });
+
     this.page = await this.context.newPage();
     this.loginPage = new LoginPage(this.page);
   }
@@ -41,8 +45,7 @@ Before(async function (this: CustomWorld, scenario) {
       baseURL: config.apiBaseUrl,
       timeout: 30000,
       extraHTTPHeaders: {
-        'Content-Type': 'application/json',
-        ...(config.apiKey ? { 'x-api-key': config.apiKey } : {})
+        'Content-Type': 'application/json'
       }
     });
     this.objectsApi = new ObjectsApi(this.apiRequest);
@@ -55,7 +58,7 @@ BeforeStep(async function (this: CustomWorld, step) {
 
 AfterStep(async function (this: CustomWorld, step) {
   const status = step.result?.status || 'UNKNOWN';
-    console.log(`Step ${step.pickleStep.text} has ${status}`);
+  console.log(`Step ${step.pickleStep.text} has ${status}`);
 });
 
 After(async function (this: CustomWorld, scenario) {

@@ -4,8 +4,8 @@ import { endpoints } from './endpoints';
 export class ObjectsApi {
   constructor(private request: APIRequestContext) {}
 
-  async createObject(collectionName: string, body: object) {
-    return this.request.post(endpoints.objects.create(collectionName), {
+  async createObject(body: object) {
+    return this.request.post(endpoints.objects.create(), {
       data: body,
       headers: {
         'Content-Type': 'application/json'
@@ -13,8 +13,8 @@ export class ObjectsApi {
     });
   }
 
-  async updateObject(collectionName: string, id: string, body: object) {
-    return this.request.put(endpoints.objects.update(collectionName, id), {
+  async updateObject(id: string, body: object) {
+    return this.request.put(endpoints.objects.update(id), {
       data: body,
       headers: {
         'Content-Type': 'application/json'
@@ -22,12 +22,11 @@ export class ObjectsApi {
     });
   }
 
-  async deleteObject(collectionName: string, id: string) {
-    return this.request.delete(endpoints.objects.delete(collectionName, id));
+  async deleteObject(id: string) {
+    return this.request.delete(endpoints.objects.delete(id));
   }
 
-  async getObjectById(collectionName: string, id: string) {
-    return this.request.get(endpoints.objects.getById(collectionName, id));
+  async getObjectById(id: string) {
+    return this.request.get(endpoints.objects.getById(id));
   }
 }
-

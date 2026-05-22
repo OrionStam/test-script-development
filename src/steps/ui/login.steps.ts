@@ -13,7 +13,6 @@ When(
   'I login with a user',
   async function (this: CustomWorld, dataTable: DataTable) {
     const credentials = dataTable.hashes()[0];
-
     await this.loginPage.login(
       credentials.username,
       credentials.password

@@ -1,15 +1,8 @@
 export const endpoints = {
   objects: {
-    create: (collectionName: string) =>
-      `/collections/${collectionName}/objects`,
-
-    update: (collectionName: string, id: string) =>
-      `/collections/${collectionName}/objects/${id}`,
-
-    delete: (collectionName: string, id: string) =>
-      `/collections/${collectionName}/objects/${id}`,
-
-    getById: (collectionName: string, id: string) =>
-      `/collections/${collectionName}/objects/${id}`
+    create: () => `/objects`,
+    update: (id: string) => `/objects/${id}`,
+    delete: (id: string) => `/objects/${id}`,
+    getById: (id: string) => `/objects/${id}`
   }
 };
