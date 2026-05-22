@@ -22,7 +22,7 @@ Feature: Login - as a user I want to login with valid credentials and not be abl
     Then I should see an invalid username error
 
 @FE001_03
-  Scenario: FE001_03 User cannot login with invalid username
+  Scenario: FE001_03 User cannot login with invalid password
     Given I navigate to the login page
     And Login page is displayed
     When I login with a user
