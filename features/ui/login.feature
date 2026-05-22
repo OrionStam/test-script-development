@@ -27,6 +27,6 @@ Feature: Login - as a user I want to login with valid credentials and not be abl
     And Login page is displayed
     When I login with a user
       | username  | password    |
-      | wrongUser | Password23 |
+      | student | Password23 |
     When I click the login button
     Then I should see an invalid password error
