@@ -22,7 +22,6 @@ reporter.generate({
     title: 'Execution Info',
     data: [
       { label: 'Project', value: 'UI and API BDD Testing Framework' },
-      { label: 'Environment', value: config.testEnv },
       { label: 'Execution Time', value: new Date().toISOString() }
     ]
   }

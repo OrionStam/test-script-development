@@ -10,7 +10,8 @@ export function getBrowserType(browserName?: string) {
 export async function attachFailureScreenshot(
   world: any,
   scenarioName: string
-) {
+)
+ {
   if (!world.page) return;
   await fs.ensureDir('reports/screenshots');
   const screenshotName = scenarioName.replace(/[^a-z0-9]/gi, '_');
